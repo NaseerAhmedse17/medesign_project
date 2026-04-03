@@ -1,0 +1,23 @@
+# Campaign API + PostgreSQL schema (Render, Fly.io, Railway, etc.)
+# Build: docker build -f Dockerfile.campaign-api -t campaign-api .
+# Run:   docker run -e DATABASE_URL -e JWT_SECRET -e CORS_ORIGINS -e PORT -p 3001:3001 campaign-api
+
+FROM node:20-alpine AS builder
+WORKDIR /repo
+COPY package.json package-lock.json ./
+COPY apps/campaign-api/package.json apps/campaign-api/
+RUN npm ci
+COPY database/schema.sql database/
+COPY apps/campaign-api apps/campaign-api
+RUN npm run build --workspace=campaign-api
+
+FROM node:20-alpine
+WORKDIR /repo
+ENV NODE_ENV=production
+COPY package.json package-lock.json ./
+COPY apps/campaign-api/package.json apps/campaign-api/
+RUN npm ci --omit=dev --workspace=campaign-api
+COPY --from=builder /repo/database/schema.sql ./database/schema.sql
+COPY --from=builder /repo/apps/campaign-api/dist ./apps/campaign-api/dist
+ENV SCHEMA_PATH=/repo/database/schema.sql
+CMD ["node", "apps/campaign-api/dist/index.js"]

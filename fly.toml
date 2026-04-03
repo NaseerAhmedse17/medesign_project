@@ -1,0 +1,24 @@
+# Fly.io: https://fly.io/docs/languages-and-frameworks/node/
+# 1) Create a Postgres URL (Neon/Supabase free tier, or fly postgres create) and set secrets:
+#    fly secrets set DATABASE_URL="postgresql://..." JWT_SECRET="..." CORS_ORIGINS="https://YOUR-APP.vercel.app"
+# 2) fly deploy --dockerfile Dockerfile.campaign-api
+# 3) On Vercel: set VITE_CAMPAIGN_API_URL to https://YOUR-APP.fly.dev (no trailing slash)
+
+app = "medesign-campaign-api"
+primary_region = "iad"
+
+[build]
+  dockerfile = "Dockerfile.campaign-api"
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  auto_stop_machines = true
+  auto_start_machines = true
+  min_machines_running = 0
+  processes = ["app"]
+
+[[vm]]
+  memory = "256mb"
+  cpu_kind = "shared"
+  cpus = 1

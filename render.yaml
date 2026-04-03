@@ -1,0 +1,26 @@
+# Render Blueprint (Web service only — link a PostgreSQL URL yourself: Neon, Supabase, or Render Postgres.)
+# New → Blueprint → connect repo → add DATABASE_URL + CORS_ORIGINS in the dashboard.
+# CORS_ORIGINS must include your Vercel origin, e.g. https://your-app.vercel.app
+
+services:
+  - type: web
+    name: medesign-campaign-api
+    plan: free
+    runtime: node
+    region: oregon
+    buildCommand: npm install && npm run build --workspace=campaign-api
+    startCommand: node apps/campaign-api/dist/index.js
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: JWT_SECRET
+        generateValue: true
+      - key: DATABASE_URL
+        sync: false
+      - key: CORS_ORIGINS
+        sync: false
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: OPENAI_MODEL
+        value: gpt-4o-mini

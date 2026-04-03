@@ -1,0 +1,10 @@
+# Railway — https://docs.railway.com/guides/config-as-code
+# New Project → Deploy from GitHub → set DATABASE_URL, JWT_SECRET, CORS_ORIGINS in Variables.
+
+[build]
+builder = "nixpacks"
+buildCommand = "npm install && npm run build --workspace=campaign-api"
+
+[deploy]
+startCommand = "node apps/campaign-api/dist/index.js"
+restartPolicyType = "on_failure"

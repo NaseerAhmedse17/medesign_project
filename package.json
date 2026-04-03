@@ -1,0 +1,23 @@
+{
+  "name": "medesign-assessment",
+  "private": true,
+  "workspaces": [
+    "apps/*"
+  ],
+  "scripts": {
+    "dev:web": "npm run dev --workspace=web",
+    "dev:campaign-api": "npm run dev --workspace=campaign-api",
+    "dev:ai-service": "npm run dev --workspace=ai-service",
+    "start:dev": "bash scripts/start-dev.sh",
+    "build": "npm run build --workspace=web",
+    "build:api": "npm run build --workspace=campaign-api",
+    "start:campaign-api": "node apps/campaign-api/dist/index.js",
+    "deploy:api:fly": "fly deploy --dockerfile Dockerfile.campaign-api",
+    "deploy:api:netlify": "npx netlify-cli@latest deploy --prod --build",
+    "postgres:up": "docker compose up -d postgres",
+    "db:init": "docker compose up -d postgres && sleep 2 && psql \"$DATABASE_URL\" -f database/schema.sql 2>/dev/null || echo 'Set DATABASE_URL and run: psql \\$DATABASE_URL -f database/schema.sql'"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

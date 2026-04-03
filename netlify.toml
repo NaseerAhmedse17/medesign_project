@@ -1,0 +1,18 @@
+# Netlify: serverless Express via apps/campaign-api/netlify/functions/server.ts
+# Set in Netlify UI: DATABASE_URL, JWT_SECRET, CORS_ORIGINS (your Vercel origin), optional OPENAI_API_KEY
+# Limitations: no Socket.io server; no background alert interval (use local/Fly/Render for full API).
+
+[build]
+  command = "npm install && npm run build --workspace=campaign-api"
+  publish = "apps/campaign-api/public"
+  functions = "apps/campaign-api/netlify/functions"
+
+[functions]
+  node_bundler = "esbuild"
+  external_node_modules = ["pg"]
+  included_files = ["database/schema.sql"]
+
+[[redirects]]
+  from = "/*"
+  to = "/.netlify/functions/server"
+  status = 200

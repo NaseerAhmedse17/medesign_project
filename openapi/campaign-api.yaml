@@ -1,0 +1,231 @@
+openapi: 3.0.3
+info:
+  title: Campaign Management API
+  version: 1.0.0
+  description: REST API for advertising campaigns (Task 2.1). All `/campaigns` and `/alerts` routes require Bearer JWT.
+servers:
+  - url: http://localhost:3001
+paths:
+  /health:
+    get:
+      summary: Health check
+      responses:
+        "200":
+          description: OK
+  /auth/login:
+    post:
+      summary: JWT login
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email, password]
+              properties:
+                email:
+                  type: string
+                  format: email
+                password:
+                  type: string
+      responses:
+        "200":
+          description: Access token
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  accessToken:
+                    type: string
+                  tokenType:
+                    type: string
+                    example: Bearer
+                  expiresIn:
+                    type: integer
+                    example: 28800
+        "401":
+          description: Invalid credentials
+  /campaigns:
+    get:
+      security: [{ bearerAuth: [] }]
+      summary: List campaigns
+      parameters:
+        - in: query
+          name: status
+          schema: { type: string }
+        - in: query
+          name: client
+          schema: { type: string }
+        - in: query
+          name: q
+          schema: { type: string }
+        - in: query
+          name: sort
+          schema:
+            type: string
+            enum: [name, client, status, spend, budget, created_at]
+        - in: query
+          name: order
+          schema:
+            type: string
+            enum: [asc, desc]
+        - in: query
+          name: page
+          schema: { type: integer, minimum: 1 }
+        - in: query
+          name: limit
+          schema: { type: integer, minimum: 1, maximum: 100 }
+      responses:
+        "200":
+          description: Paginated campaigns
+    post:
+      security: [{ bearerAuth: [] }]
+      summary: Create campaign
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CampaignInput"
+      responses:
+        "201":
+          description: Created
+  /campaigns/{id}:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema: { type: string, format: uuid }
+    get:
+      security: [{ bearerAuth: [] }]
+      summary: Get campaign with metrics
+      responses:
+        "200":
+          description: Campaign
+        "404":
+          description: Not found
+    put:
+      security: [{ bearerAuth: [] }]
+      summary: Update campaign
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CampaignInputPartial"
+      responses:
+        "200":
+          description: Updated
+        "404":
+          description: Not found
+    delete:
+      security: [{ bearerAuth: [] }]
+      summary: Soft delete campaign
+      responses:
+        "200":
+          description: Deleted with deleted_at set
+        "404":
+          description: Not found
+  /campaigns/{id}/alert-rules:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema: { type: string, format: uuid }
+    get:
+      security: [{ bearerAuth: [] }]
+      summary: List alert rules for campaign
+      responses:
+        "200":
+          description: Rules
+    post:
+      security: [{ bearerAuth: [] }]
+      summary: Create alert rule
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [ruleType, threshold]
+              properties:
+                ruleType:
+                  type: string
+                  enum: [ctr_min, spend_pct_max]
+                threshold:
+                  type: number
+                enabled:
+                  type: boolean
+      responses:
+        "201":
+          description: Created
+  /alerts:
+    get:
+      security: [{ bearerAuth: [] }]
+      summary: List alerts
+      parameters:
+        - in: query
+          name: page
+          schema: { type: integer }
+        - in: query
+          name: limit
+          schema: { type: integer }
+      responses:
+        "200":
+          description: Alerts
+  /alerts/{id}/read:
+    patch:
+      security: [{ bearerAuth: [] }]
+      summary: Mark alert read
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        "200":
+          description: OK
+  /brief/generate:
+    post:
+      security: [{ bearerAuth: [] }]
+      summary: Generate creative direction from brief (OpenAI)
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        "200":
+          description: Structured JSON under `result`
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+  schemas:
+    CampaignInput:
+      type: object
+      required: [name, client, status, budget]
+      properties:
+        name: { type: string }
+        client: { type: string }
+        status:
+          type: string
+          enum: [active, paused, completed, draft]
+        budget: { type: number }
+        spend: { type: number }
+        impressions: { type: integer }
+        clicks: { type: integer }
+        conversions: { type: integer }
+    CampaignInputPartial:
+      type: object
+      properties:
+        name: { type: string }
+        client: { type: string }
+        status:
+          type: string
+          enum: [active, paused, completed, draft]
+        budget: { type: number }
+        spend: { type: number }
+        impressions: { type: integer }
+        clicks: { type: integer }
+        conversions: { type: integer }

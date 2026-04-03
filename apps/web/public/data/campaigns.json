@@ -1,0 +1,246 @@
+{
+  "campaigns": [
+    {
+      "id": "c001",
+      "name": "Lumiere Summer Launch",
+      "client": "Lumiere Skincare",
+      "status": "active",
+      "budget": 50000,
+      "spend": 32450,
+      "impressions": 2400000,
+      "clicks": 48000,
+      "conversions": 1200,
+      "startDate": "2025-01-15"
+    },
+    {
+      "id": "c002",
+      "name": "Urban Fit Q2 Push",
+      "client": "Urban Fit Co",
+      "status": "active",
+      "budget": 35000,
+      "spend": 31800,
+      "impressions": 1800000,
+      "clicks": 36000,
+      "conversions": 890,
+      "startDate": "2025-02-01"
+    },
+    {
+      "id": "c003",
+      "name": "CloudStack Awareness",
+      "client": "CloudStack Inc",
+      "status": "paused",
+      "budget": 120000,
+      "spend": 45000,
+      "impressions": 900000,
+      "clicks": 12000,
+      "conversions": 210,
+      "startDate": "2024-12-10"
+    },
+    {
+      "id": "c004",
+      "name": "Nova Audio Launch",
+      "client": "Nova Audio",
+      "status": "completed",
+      "budget": 22000,
+      "spend": 21980,
+      "impressions": 3100000,
+      "clicks": 62000,
+      "conversions": 3100,
+      "startDate": "2024-11-01"
+    },
+    {
+      "id": "c005",
+      "name": "Harbor Travel Spring",
+      "client": "Harbor Travel",
+      "status": "draft",
+      "budget": 75000,
+      "spend": 0,
+      "impressions": 0,
+      "clicks": 0,
+      "conversions": 0,
+      "startDate": "2025-04-01"
+    }
+  ],
+  "dailyTrend": [
+    {
+      "date": "2026-03-04",
+      "impressions": 78420,
+      "clicks": 1325,
+      "spend": 1049
+    },
+    {
+      "date": "2026-03-05",
+      "impressions": 78762,
+      "clicks": 1309,
+      "spend": 1169
+    },
+    {
+      "date": "2026-03-06",
+      "impressions": 77608,
+      "clicks": 1652,
+      "spend": 1185
+    },
+    {
+      "date": "2026-03-07",
+      "impressions": 79683,
+      "clicks": 1258,
+      "spend": 1034
+    },
+    {
+      "date": "2026-03-08",
+      "impressions": 78750,
+      "clicks": 1918,
+      "spend": 1070
+    },
+    {
+      "date": "2026-03-09",
+      "impressions": 78207,
+      "clicks": 1570,
+      "spend": 950
+    },
+    {
+      "date": "2026-03-10",
+      "impressions": 76722,
+      "clicks": 1394,
+      "spend": 956
+    },
+    {
+      "date": "2026-03-11",
+      "impressions": 78757,
+      "clicks": 1651,
+      "spend": 1196
+    },
+    {
+      "date": "2026-03-12",
+      "impressions": 79091,
+      "clicks": 1223,
+      "spend": 1162
+    },
+    {
+      "date": "2026-03-13",
+      "impressions": 79253,
+      "clicks": 1235,
+      "spend": 1165
+    },
+    {
+      "date": "2026-03-14",
+      "impressions": 80941,
+      "clicks": 1941,
+      "spend": 1065
+    },
+    {
+      "date": "2026-03-15",
+      "impressions": 81595,
+      "clicks": 1433,
+      "spend": 1018
+    },
+    {
+      "date": "2026-03-16",
+      "impressions": 80016,
+      "clicks": 1436,
+      "spend": 900
+    },
+    {
+      "date": "2026-03-17",
+      "impressions": 81558,
+      "clicks": 1918,
+      "spend": 889
+    },
+    {
+      "date": "2026-03-18",
+      "impressions": 82365,
+      "clicks": 1458,
+      "spend": 859
+    },
+    {
+      "date": "2026-03-19",
+      "impressions": 82788,
+      "clicks": 1422,
+      "spend": 1143
+    },
+    {
+      "date": "2026-03-20",
+      "impressions": 82113,
+      "clicks": 1600,
+      "spend": 860
+    },
+    {
+      "date": "2026-03-21",
+      "impressions": 80962,
+      "clicks": 1311,
+      "spend": 1107
+    },
+    {
+      "date": "2026-03-22",
+      "impressions": 79822,
+      "clicks": 1935,
+      "spend": 1062
+    },
+    {
+      "date": "2026-03-23",
+      "impressions": 81070,
+      "clicks": 1770,
+      "spend": 1018
+    },
+    {
+      "date": "2026-03-24",
+      "impressions": 82397,
+      "clicks": 1830,
+      "spend": 1088
+    },
+    {
+      "date": "2026-03-25",
+      "impressions": 81682,
+      "clicks": 1586,
+      "spend": 972
+    },
+    {
+      "date": "2026-03-26",
+      "impressions": 80036,
+      "clicks": 1671,
+      "spend": 1144
+    },
+    {
+      "date": "2026-03-27",
+      "impressions": 79465,
+      "clicks": 1649,
+      "spend": 834
+    },
+    {
+      "date": "2026-03-28",
+      "impressions": 78500,
+      "clicks": 1864,
+      "spend": 1072
+    },
+    {
+      "date": "2026-03-29",
+      "impressions": 78824,
+      "clicks": 1388,
+      "spend": 1036
+    },
+    {
+      "date": "2026-03-30",
+      "impressions": 78111,
+      "clicks": 1804,
+      "spend": 1145
+    },
+    {
+      "date": "2026-03-31",
+      "impressions": 77892,
+      "clicks": 1183,
+      "spend": 1118
+    },
+    {
+      "date": "2026-04-01",
+      "impressions": 78592,
+      "clicks": 1405,
+      "spend": 1161
+    },
+    {
+      "date": "2026-04-02",
+      "impressions": 79068,
+      "clicks": 1672,
+      "spend": 978
+    }
+  ]
+}
